@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101018">
+  <title>Meta BOT · Signals</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#101018;--card:#1b1a29;--line:#39334e;--muted:#a4a0b5;--text:#eeeaf8;--accent:#b9a1ff;--lav:#d9ceff;--green:#64d5aa}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:0 14px 82px}
+    header{height:54px;display:flex;align-items:center;gap:16px;font-size:18px;font-weight:600}header .back{color:var(--muted);font-size:24px;font-weight:300}
+    main{max-width:480px;margin:7px auto 0}.card{border:1px solid #4a4163;border-radius:0 0 24px 24px;border-top:0;background:radial-gradient(ellipse at 70% 0%,#29243c 0%,var(--card) 57%);padding:27px 20px 21px;box-shadow:0 16px 40px #0002}
+    .deposit{display:flex;align-items:baseline;gap:7px;color:var(--muted);font-size:12px;margin-bottom:16px}.deposit strong{color:#fff;font-size:24px;font-weight:500}.note{color:var(--green);font-size:11px;margin-left:auto}
+    .categories{display:flex;flex-wrap:wrap;gap:9px 13px;color:#c6bddc;font-size:11px;margin:5px 0 17px}.categories span{white-space:nowrap}.categories .off{opacity:.4}
+    .section-title{color:#d7c6ff;font-size:12px;margin:17px 0 9px}.pills{display:flex;flex-wrap:wrap;gap:7px}.pill{background:#2a243a;border:1px solid #3b3155;color:#d2c5f5;border-radius:8px;min-width:39px;padding:5px 9px;text-align:center;font-size:11px;cursor:pointer}.pill.active{background:#5a467d;border-color:#9a7de0;color:#fff;box-shadow:0 0 0 1px #9075d055}.pill:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .asset-row{display:flex;align-items:center;gap:8px;margin:8px 0 15px}.asset-row select{background:#272337;color:#f2edff;border:1px solid #443b59;border-radius:8px;padding:9px 10px;flex:1;font:inherit;font-size:12px}.rule{height:1px;background:#393345;margin:18px 0 18px}.signal-button{width:100%;border:0;border-radius:11px;background:linear-gradient(100deg,#a78bfa,#7862c8);color:white;font-size:14px;font-weight:650;padding:12px 14px;margin-top:18px;cursor:pointer}.fine{font-size:10px;color:var(--muted);margin:9px 1px 0}.stages{list-style:none;margin:0;padding:0;color:#d6c8f1;font-size:11px}.stages li{margin:0 0 8px;padding-left:13px;position:relative}.stages li:before{content:"•";position:absolute;left:0;color:#c7aaff}.reference{margin-top:11px;padding:10px 11px;border:1px solid #393345;border-radius:10px;color:#aaa5b7;font-size:10px}.reference summary{cursor:pointer;color:#c8bedf;font-size:11px}.reference p{margin:7px 0 0}
+    .screen{display:none}.screen.active{display:block}.copy{font-size:12px;color:#c9c4d3}.menu-button{display:block;width:100%;text-align:left;border:1px solid #3b354a;border-radius:10px;background:#211f2c;color:#eee;padding:12px;margin:8px 0;font:inherit;cursor:pointer}.bottom{position:fixed;bottom:0;left:0;right:0;background:#14141d;border-top:1px solid #302d3b;display:flex;justify-content:center;z-index:2;padding:7px 12px max(8px,env(safe-area-inset-bottom))}.bottom button{border:0;background:transparent;color:#aaa5b8;min-width:31%;padding:4px 0;font:inherit;font-size:10px;cursor:pointer}.bottom button.active{color:#eee5ff}.bottom .ico{display:block;font-size:19px;line-height:23px;margin-bottom:2px}
+  </style>
+</head>
+<body>
+  <header><span class="back">‹</span><span>Meta BOT</span></header>
+  <main>
+    <section id="signal" class="screen active">
+      <div class="card">
+        <div class="deposit"><span>Signal access</span><strong>Free</strong><span class="note">No deposit required</span></div>
+        <div class="categories" aria-label="Supported markets"><span>↔ Currencies</span><span class="off">♧ Stocks</span><span class="off">⌁ Indices</span><span class="off">⬡ Commodities</span><span class="off">◉ Crypto</span><span class="off">◈ Metals</span></div>
+        <div class="section-title">Major FX pair</div>
+        <div class="asset-row"><select id="asset" aria-label="Major FX pair">
+          <option>EUR/USD OTC</option><option>EUR/USD</option><option>GBP/USD OTC</option><option>GBP/USD</option><option>USD/JPY OTC</option><option>USD/JPY</option><option>USD/CHF OTC</option><option>USD/CHF</option><option>AUD/USD OTC</option><option>AUD/USD</option><option>USD/CAD OTC</option><option>USD/CAD</option><option>NZD/USD OTC</option><option>NZD/USD</option>
+        </select></div>
+        <div class="section-title">Chart timeframe / expiry</div>
+        <div class="pills" id="timeframes" aria-label="Chart timeframe">
+          <button class="pill" data-tf="5">S5</button><button class="pill" data-tf="10">S10</button><button class="pill" data-tf="15">S15</button><button class="pill" data-tf="30">S30</button><button class="pill" data-tf="45">S45</button><button class="pill" data-tf="60">M1</button><button class="pill" data-tf="120">M2</button><button class="pill" data-tf="180">M3</button><button class="pill active" data-tf="300">M5</button><button class="pill" data-tf="600">M10</button><button class="pill" data-tf="900">M15</button><button class="pill" data-tf="1800">M30</button><button class="pill" data-tf="3600">H1</button><button class="pill" data-tf="14400">H4</button>
+        </div>
+        <p class="fine">This build supports 15s, 30s, 1m and 5m candle signals. Other intervals are shown for reference and cannot be selected.</p>
+        <button class="signal-button" id="getSignal">⚡ &nbsp; Get signal</button>
+        <div class="rule"></div>
+        <div class="section-title">Analysis checks</div>
+        <ul class="stages"><li>Closed candle and freshness checks</li><li>10-candle range breakout</li><li>Candle body and close strength</li><li>Median range and spike filter</li><li>Higher-timeframe trend agreement</li></ul>
+        <details class="reference"><summary>Methods shown in the reference image</summary><p>Wavelet, Kalman, PACF, GARCH(1,1), CUSUM, MAD, EWMA and MTF are not implemented signal engines in this build. The live signal uses the checks listed above; no win rate is promised.</p></details>
+      </div>
+    </section>
+    <section id="account" class="screen"><div class="card"><div class="section-title">Account & results</div><p class="copy">Signal access is free. This bot does not collect deposits or connect your broker account for manual signals.</p><button class="menu-button" data-action="stats">📊 View trade stats in Telegram</button><button class="menu-button" data-action="paper">📈 View paper results in Telegram</button><button class="menu-button" data-action="auto:start">▶ Start demo scanner (owner only)</button><button class="menu-button" data-action="auto:stop">⏹ Stop scanner</button><p class="fine">Auto orders are disabled by default and require the owner to configure demo mode.</p></div></section>
+    <section id="help" class="screen"><div class="card"><div class="section-title">How it works</div><p class="copy">Choose a supported major FX market and candle interval, then request a signal. The bot reads recent candles and skips weak, stale or unconfirmed setups. The result is a heuristic, not a promise of profit or a calibrated probability.</p><p class="copy">This build supports major FX pairs only. Other asset categories and timeframes shown in the reference are not connected to a data source here.</p><button class="menu-button" data-action="help">Open full help in Telegram</button></div></section>
+  </main>
+  <nav class="bottom" aria-label="App navigation"><button class="active" data-tab="signal"><span class="ico">⇄</span>Signal</button><button data-tab="account"><span class="ico">♙</span>Account</button><button data-tab="help"><span class="ico">⬡</span>Help</button></nav>
+  <script>
+    (()=>{
+      const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
+      const supported=[15,30,60,300];let timeframe=300;
+      const asset=document.getElementById('asset');
+      try{const saved=JSON.parse(localStorage.getItem('metaBotPrefs')||'{}');if(saved.asset&&[...asset.options].some(o=>o.value===saved.asset))asset.value=saved.asset;if(supported.includes(saved.timeframe))timeframe=saved.timeframe;}catch{}
+      const selectTf=value=>{timeframe=Number(value);document.querySelectorAll('.pill').forEach(button=>{const selected=Number(button.dataset.tf)===timeframe;button.classList.toggle('active',selected);button.disabled=!supported.includes(Number(button.dataset.tf));});};
+      document.querySelectorAll('.pill').forEach(button=>{button.disabled=!supported.includes(Number(button.dataset.tf));button.addEventListener('click',()=>selectTf(button.dataset.tf));});selectTf(timeframe);
+      const persist=()=>localStorage.setItem('metaBotPrefs',JSON.stringify({asset:asset.value,timeframe}));asset.addEventListener('change',persist);
+      document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===button));document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===button.dataset.tab));}));
+      const submit=payload=>{persist();if(tg){tg.sendData(JSON.stringify(payload));}else{alert('Open this page from the Telegram bot to send your selection.');}};
+      document.getElementById('getSignal').addEventListener('click',()=>submit({action:'signal',asset:asset.value,timeframe}));
+      document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>submit({action:button.dataset.action,asset:asset.value,timeframe})));
+    })();
+  </script>
+</body>
+</html>
+
